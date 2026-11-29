@@ -4,6 +4,22 @@
 
 const GA4_MEASUREMENT_ID = ""; // Example later: "G-XXXXXXXXXX"
 
+// PRESENTATION NOTE: GoatCounter = cookieless, privacy-friendly visit counter.
+// It stores nothing on the visitor's device and collects no personal data, so it
+// runs for EVERY visitor (no consent needed) and gives us complete visit numbers.
+// GA4 above stays optional and only loads after "Akceptuję".
+// Change this to the code you chose at goatcounter.com (dashboard: https://CODE.goatcounter.com).
+const GOATCOUNTER_CODE = "yourperiodt";
+
+function loadGoatCounter() {
+  if (!GOATCOUNTER_CODE) return;
+  const gc = document.createElement("script");
+  gc.async = true;
+  gc.src = "https://gc.zgo.at/count.js";
+  gc.setAttribute("data-goatcounter", `https://${GOATCOUNTER_CODE}.goatcounter.com/count`);
+  document.body.appendChild(gc);
+}
+
 function loadGoogleAnalytics() {
   // PRESENTATION NOTE: Guard clause prevents loading GA4 until a real ID is added.
   if (!GA4_MEASUREMENT_ID) return;
@@ -20,6 +36,8 @@ function loadGoogleAnalytics() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  loadGoatCounter(); // cookieless — independent of the cookie banner choice
+
   const banner = document.getElementById("cookie-banner");
   const acceptBtn = document.getElementById("cookie-accept");
   const declineBtn = document.getElementById("cookie-decline");
