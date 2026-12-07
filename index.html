@@ -238,6 +238,32 @@
       </div>
     </section>
 
+    <!-- PRESENTATION NOTE: Pre-sale sign-up = demand validation. Emails go to OUR Google Form (private sheet);
+         the counter reads ONLY a published count cell, never the emails. The counter stays hidden until
+         PRESALE_MIN_TO_SHOW real sign-ups — no invented numbers. -->
+    <section id="przedsprzedaz" class="container" style="padding-top:0">
+      <div class="presale">
+        <div class="presale-copy">
+          <span class="eyebrow">Przedsprzedaż</span>
+          <h2>Zapisz się na przedsprzedaż</h2>
+          <p id="presale-count" class="presale-count" hidden aria-live="polite"><strong id="presale-number">0</strong> <span id="presale-label">osób czeka na przedsprzedaż</span></p>
+          <p>To projekt studencki: zapis oznacza tylko, że damy Ci znać e-mailem, jeśli podpaski YourPeriodt. naprawdę powstaną. Nic nie kupujesz i niczego nie płacisz.</p>
+        </div>
+        <form id="presale-form" class="presale-form" novalidate>
+          <label for="presale-email" class="presale-label">Twój e-mail</label>
+          <div class="presale-row">
+            <input id="presale-email" name="email" type="email" autocomplete="email" required placeholder="imie@przyklad.pl" />
+            <button type="submit" class="btn" id="presale-submit">Zapisz się</button>
+          </div>
+          <label class="presale-consent">
+            <input id="presale-consent" type="checkbox" required />
+            <span>Zgadzam się na kontakt e-mailowy w sprawie przedsprzedaży i newslettera YourPeriodt. Zasady w <a href="privacy.html#przedsprzedaz">Polityce prywatności</a>. Możesz się wypisać w każdej chwili.</span>
+          </label>
+          <p id="presale-msg" class="presale-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- PRESENTATION NOTE: On-page FAQ mirrors the FAQPage JSON-LD in <head>. -->
     <section class="container narrow faq" style="padding-top:0">
       <div class="section-head">
@@ -254,7 +280,7 @@
       </details>
       <details>
         <summary>Czy mogę już kupić podpaski YourPeriodt.?</summary>
-        <div class="answer"><p>Nie. YourPeriodt. to studencki projekt marketingowy Politechniki Wrocławskiej. Strona ma charakter edukacyjny i nie prowadzi realnej sprzedaży.</p></div>
+        <div class="answer"><p>Nie. YourPeriodt. to studencki projekt marketingowy Politechniki Wrocławskiej. Strona ma charakter edukacyjny i nie prowadzi realnej sprzedaży. Możesz <a href="#przedsprzedaz">zapisać się na przedsprzedaż</a>, a damy Ci znać, jeśli produkt powstanie.</p></div>
       </details>
     </section>
 

@@ -20,6 +20,110 @@ function loadGoatCounter() {
   document.body.appendChild(gc);
 }
 
+// =====================================================================
+// PRE-SALE SIGN-UP + COUNTER
+// PRESENTATION NOTE: Emails go straight to our Google Form (stored in a private Google
+// Sheet). The counter reads ONE published cell (the total), never the emails.
+// Fill in the 4 values below — until then the form shows "Zapisy ruszą wkrótce".
+// =====================================================================
+const PRESALE = {
+  // 1) Form link with /formResponse at the end, e.g.
+  //    "https://docs.google.com/forms/d/e/1FAIpQLS.../formResponse"
+  formAction: "",
+  // 2) Field IDs from the form's pre-filled link, e.g. "entry.123456789"
+  emailEntry: "",
+  consentEntry: "",
+  // 3) Exact text of the consent checkbox option in the Google Form
+  consentValue: "Tak",
+  // 4) Published CSV link of the tab that holds only the count, e.g.
+  //    "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=123&single=true&output=csv"
+  countCsv: "",
+  // Counter stays hidden until there are at least this many REAL sign-ups
+  minToShow: 20,
+};
+
+function polishPeopleLabel(n) {
+  const last = n % 10, lastTwo = n % 100;
+  if (n === 1) return "osoba czeka na przedsprzedaż";
+  if (last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)) return "osoby czekają na przedsprzedaż";
+  return "osób czeka na przedsprzedaż";
+}
+
+let presaleCount = null;
+
+function showPresaleCount(n) {
+  const box = document.getElementById("presale-count");
+  if (!box || !Number.isFinite(n) || n < PRESALE.minToShow) return;
+  document.getElementById("presale-number").textContent = n.toLocaleString("pl-PL");
+  document.getElementById("presale-label").textContent = polishPeopleLabel(n);
+  box.hidden = false;
+}
+
+function loadPresaleCount() {
+  if (!PRESALE.countCsv || !document.getElementById("presale-count")) return;
+  fetch(PRESALE.countCsv, { cache: "no-store" })
+    .then((r) => r.text())
+    .then((text) => {
+      const n = parseInt(text.replace(/[^0-9]/g, ""), 10);
+      if (Number.isFinite(n)) { presaleCount = n; showPresaleCount(n); }
+    })
+    .catch(() => { /* counter is optional — fail silently */ });
+}
+
+function setupPresaleForm() {
+  const form = document.getElementById("presale-form");
+  if (!form) return;
+  const email = document.getElementById("presale-email");
+  const consent = document.getElementById("presale-consent");
+  const submit = document.getElementById("presale-submit");
+  const msg = document.getElementById("presale-msg");
+  const configured = PRESALE.formAction && PRESALE.emailEntry && PRESALE.consentEntry;
+
+  if (!configured) {
+    submit.disabled = true;
+    submit.style.opacity = "0.6";
+    msg.textContent = "Zapisy ruszą wkrótce.";
+    return;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    msg.classList.remove("error");
+    if (!email.value || !email.checkValidity()) {
+      msg.textContent = "Wpisz poprawny adres e-mail.";
+      msg.classList.add("error");
+      email.focus();
+      return;
+    }
+    if (!consent.checked) {
+      msg.textContent = "Zaznacz zgodę, żebyśmy mogli się z Tobą skontaktować.";
+      msg.classList.add("error");
+      return;
+    }
+    const data = new FormData();
+    data.append(PRESALE.emailEntry, email.value.trim());
+    data.append(PRESALE.consentEntry, PRESALE.consentValue);
+    submit.disabled = true;
+
+    // Google Forms does not send a readable reply to other sites ("no-cors"),
+    // so a sent request is treated as success.
+    fetch(PRESALE.formAction, { method: "POST", mode: "no-cors", body: data })
+      .then(() => {
+        form.reset();
+        msg.textContent = "Dziękujemy! Jesteś na liście — damy znać, jeśli produkt powstanie.";
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: "presale-signup", title: "Zapis na przedsprzedaż", event: true });
+        }
+        if (presaleCount !== null) { presaleCount += 1; showPresaleCount(presaleCount); }
+      })
+      .catch(() => {
+        msg.textContent = "Coś poszło nie tak. Spróbuj ponownie za chwilę.";
+        msg.classList.add("error");
+      })
+      .finally(() => { submit.disabled = false; });
+  });
+}
+
 function loadGoogleAnalytics() {
   // PRESENTATION NOTE: Guard clause prevents loading GA4 until a real ID is added.
   if (!GA4_MEASUREMENT_ID) return;
@@ -37,6 +141,8 @@ function loadGoogleAnalytics() {
 
 document.addEventListener("DOMContentLoaded", () => {
   loadGoatCounter(); // cookieless — independent of the cookie banner choice
+  setupPresaleForm();
+  loadPresaleCount();
 
   const banner = document.getElementById("cookie-banner");
   const acceptBtn = document.getElementById("cookie-accept");

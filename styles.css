@@ -278,6 +278,36 @@ nav a.active { background: var(--white); border-color: var(--text); color: var(-
 .faq details[open] summary::after { content: "–"; }
 .faq .answer { padding: 1rem 1.25rem 1.25rem; }
 
+/* ---------- Pre-sale sign-up ---------- */
+.presale {
+  background: var(--pink);
+  border: 2px solid var(--text);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 2.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.presale > * { min-width: 0; }
+.presale h2 { margin-bottom: 0.5rem; }
+.presale-count { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
+.presale-count strong { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 3.4rem; color: var(--red); line-height: 1; display: block; }
+.presale-form { background: var(--white); border: 2px solid var(--text); border-radius: 18px; padding: 1.5rem; }
+.presale-label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+.presale-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.presale-row input {
+  flex: 1 1 200px; min-width: 0;
+  font: inherit; padding: 0.8rem 1rem;
+  border: 2px solid var(--text); border-radius: 999px; background: var(--pink-light);
+}
+.presale-consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+.presale-consent input { margin-top: 0.25rem; width: 18px; height: 18px; accent-color: var(--red); flex-shrink: 0; }
+.presale-msg { font-weight: 700; margin-top: 0.75rem; min-height: 1.4em; }
+.presale-msg.error { color: var(--red-dark); }
+@media (max-width: 860px) { .presale { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; } .presale-form { padding: 1.1rem; } }
+
 /* ---------- CTA band ---------- */
 .cta-band {
   background: var(--red);
