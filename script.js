@@ -29,15 +29,15 @@ function loadGoatCounter() {
 const PRESALE = {
   // 1) Form link with /formResponse at the end, e.g.
   //    "https://docs.google.com/forms/d/e/1FAIpQLS.../formResponse"
-  formAction: "",
+  formAction: "https://docs.google.com/forms/d/e/1FAIpQLSdBwXoPjoG0OPvl1cIUIl1Xz8Hv74Pht00kMpZdMI-aeW1q4g/formResponse",
   // 2) Field IDs from the form's pre-filled link, e.g. "entry.123456789"
-  emailEntry: "",
-  consentEntry: "",
+  emailEntry: "entry.760584488",
+  consentEntry: "entry.1904726094",
   // 3) Exact text of the consent checkbox option in the Google Form
   consentValue: "Tak",
   // 4) Published CSV link of the tab that holds only the count, e.g.
   //    "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=123&single=true&output=csv"
-  countCsv: "",
+  countCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRO_bJs9gsLeEE4j35HvTkafVHlBEKn-_U_ztTki8BbRJQqg85Yax2GZJqeA2V5I-Sikx7y5z6H0dYT/pub?gid=1809332661&single=true&output=csv",
   // Counter stays hidden until there are at least this many REAL sign-ups
   minToShow: 20,
 };
